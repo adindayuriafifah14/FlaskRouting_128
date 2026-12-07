@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>Form Login</h2>
+
+        <form method="POST" action="/">
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Masukkan username" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Masukkan password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if hasil %}
+            <div class="hasil">
+                <h3>Data Berhasil Dikirim!</h3>
+                <p>Username: {{ username }}</p>
+                <p>Password: {{ '*' * password|length }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
